@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Writing"
+  short_description: "Natural, precise scientific prose and LaTeX revision"
+  default_prompt: "Polish the requested manuscript text while preserving scientific meaning and notation."
