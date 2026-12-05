@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Plotting"
+  short_description: "Paper figures with precise labels and scientific rigor"
+  default_prompt: "Use $scientific-plotting to create a publication-ready figure from the supplied data, with precise labels, defensible comparisons, and verified exports."

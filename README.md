@@ -1,13 +1,15 @@
 # Scientific Research AI Toolkit
 
-A personal collection of reusable prompts and agent skills for scientific research, academic writing, and related workflows. The first skill is a lightweight scientific writing assistant for Claude Code CLI. The toolkit is intentionally Markdown-first, with no additional framework, Python dependency, or plugin required.
+A personal collection of reusable prompts and agent skills for scientific research, academic writing, and publication figures. The toolkit is intentionally Markdown-first: the instructions require no additional framework or plugin. Executing a plotting task uses the research project's plotting environment.
 
 ## Contents
 
 | Type | Name | Purpose |
 |---|---|---|
 | Skill | [`scientific-writing`](skills/scientific-writing/SKILL.md) | Natural scientific prose, scientific rigor, and LaTeX editing |
+| Skill | [`scientific-plotting`](skills/scientific-plotting/SKILL.md) | Paper figures with personal styling, precise labels and legends, scientific checks, and verified exports |
 | Prompt | [`scientific-writing.md`](prompts/scientific-writing.md) | Standalone writing instructions for any AI tool |
+| Prompt | [`scientific-plotting.md`](prompts/scientific-plotting.md) | Standalone plotting instructions and a task-details form |
 
 ## Quick start for Claude Code (macOS / Linux)
 
@@ -100,17 +102,50 @@ scientific-research-ai-toolkit/
 ├── .gitignore
 ├── prompts/
 │   ├── README.md
-│   └── scientific-writing.md
+│   ├── scientific-writing.md
+│   └── scientific-plotting.md
 └── skills/
-    └── scientific-writing/
+    ├── scientific-writing/
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   └── references/
+    │       ├── author-style.md
+    │       ├── examples.md
+    │       ├── manuscript-checklist.md
+    │       └── personal/README.md
+    └── scientific-plotting/
         ├── SKILL.md
         ├── agents/openai.yaml
+        ├── examples/
+        │   ├── README.md
+        │   ├── generate_figures.py
+        │   └── figures/
         └── references/
-            ├── author-style.md
-            ├── examples.md
-            ├── manuscript-checklist.md
-            └── personal/README.md
+            ├── visual-style.md
+            └── figure-checklist.md
 ```
+
+## Scientific plotting
+
+Install the plotting skill independently using the existing installer:
+
+```bash
+bash install.sh scientific-plotting
+```
+
+Inside Claude Code, supply the current task's authorized files and relevant scientific context:
+
+```text
+/scientific-plotting Create a two-column reference/prediction/error figure from the supplied arrays. Use the manuscript's units and metric definitions, and save the figure and plotting source in figures/.
+/scientific-plotting Refine the labels, legend, and spacing of the existing profile figure for an 89 mm width. Preserve the data and statistics.
+/scientific-plotting Audit this figure's units, uncertainty bands, color scales, and final-size readability. Report issues without editing files.
+```
+
+For an AI interface without skill support, use the [standalone plotting prompt](prompts/scientific-plotting.md). The [visual guide](skills/scientific-plotting/references/visual-style.md) describes personal style and provisional dimensions; the [checklist](skills/scientific-plotting/references/figure-checklist.md) covers scientific meaning, labels, uncertainty, and export verification.
+
+The [synthetic plotting examples](skills/scientific-plotting/examples/README.md) include a runnable Python script, captions, and PDF and PNG exports for three paper figure layouts.
+
+The plotting guidance abstracts visual conventions from four private reference notebooks. Their code, data, results, and embedded figures are not bundled, and using the skill does not require them. New plots should use fresh plotting code and the current task's authorized data. Keep confidential research inputs outside this reusable toolkit.
 
 ## Add more prompts or skills
 
@@ -172,4 +207,4 @@ All documentation and skill instructions are in English. Personal samples remain
 
 ## Testing
 
-The skill structure and local symbolic-link installer have been checked. The installer is designed to preserve existing installations. Scientific writing quality still requires testing on real manuscript passages with Claude Code. The assistant should not claim to have verified an experiment or compiled a paper unless it actually performed that check.
+The skill structures and local symbolic-link installer have been checked. Scientific writing quality still requires testing on real manuscript passages with Claude Code. The plotting instructions were reviewed against the private reference figures. The synthetic example script was run and its exported figures were inspected. Apply the scientific and visual checks to each new research figure.
